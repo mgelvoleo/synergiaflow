@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="description" content="Find your next home with Haven & Co. Browse thoughtfully selected homes for sale and rent.">
+	<title>Haven &amp; Co. — Find your place</title>
+	<style>
+		:root {
+			--ink: #202b25;
+			--muted: #68716b;
+			--green: #315b45;
+			--green-dark: #244634;
+			--cream: #f6f5f0;
+			--line: #e6e8e2;
+			--white: #fff;
+			--radius: 18px;
+		}
+		* { box-sizing: border-box; }
+		html { scroll-behavior: smooth; }
+		body { margin: 0; color: var(--ink); background: var(--white); font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; line-height: 1.5; }
+		a { color: inherit; text-decoration: none; }
+		button, input, select { font: inherit; }
+		.container { width: min(1120px, calc(100% - 48px)); margin-inline: auto; }
+		.topbar { height: 78px; display: flex; align-items: center; border-bottom: 1px solid var(--line); }
+		.nav { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+		.brand { display: inline-flex; align-items: center; gap: 10px; font-size: 19px; font-weight: 750; letter-spacing: -.5px; }
+		.brand-mark { width: 31px; height: 31px; display: grid; place-items: center; color: white; background: var(--green); border-radius: 9px; font-size: 17px; }
+		.nav-links { display: flex; gap: 32px; align-items: center; color: #4d5751; font-size: 14px; }
+		.nav-links a:hover, .footer a:hover { color: var(--green); }
+		.button { display: inline-flex; justify-content: center; align-items: center; min-height: 46px; padding: 0 20px; border: 0; border-radius: 8px; background: var(--green); color: white; font-weight: 650; cursor: pointer; transition: background .2s, transform .2s; }
+		.button:hover { background: var(--green-dark); transform: translateY(-1px); }
+		.button-outline { border: 1px solid #d5dad4; color: var(--ink); background: white; }
+		.button-outline:hover { color: white; background: var(--green); }
+		.hero { padding: 62px 0 56px; background: var(--cream); }
+		.hero-grid { display: grid; grid-template-columns: 1fr 1.05fr; align-items: center; gap: 52px; }
+		.eyebrow { color: var(--green); font-size: 12px; font-weight: 750; letter-spacing: 1.5px; text-transform: uppercase; }
+		h1 { max-width: 520px; margin: 14px 0 18px; font-family: Georgia, "Times New Roman", serif; font-size: clamp(42px, 5vw, 65px); font-weight: 500; letter-spacing: -2px; line-height: 1.06; }
+		.hero-copy { max-width: 455px; margin: 0; color: var(--muted); font-size: 17px; }
+		.search-card { position: relative; z-index: 1; display: grid; grid-template-columns: 1.4fr 1fr 1fr auto; gap: 10px; margin-top: 30px; padding: 12px; border: 1px solid #eceee9; border-radius: 12px; background: white; box-shadow: 0 12px 35px #26392d0c; }
+		.field { min-width: 0; padding: 2px 9px; }
+		.field label { display: block; margin-bottom: 3px; color: #7a837c; font-size: 11px; font-weight: 700; }
+		.field input, .field select { width: 100%; padding: 0; border: 0; outline: 0; color: var(--ink); background: transparent; font-size: 13px; }
+		.search-card .button { min-height: 48px; padding-inline: 17px; }
+		.hero-image { position: relative; height: 405px; overflow: hidden; border-radius: 22px; background: #d7dfd7; }
+		.hero-image img { width: 100%; height: 100%; object-fit: cover; }
+		.image-note { position: absolute; right: 16px; bottom: 16px; padding: 12px 15px; border-radius: 10px; background: white; box-shadow: 0 4px 18px #0002; font-size: 13px; }
+		.image-note strong { display: block; font-size: 15px; }
+		.section { padding: 74px 0; }
+		.section-heading { display: flex; justify-content: space-between; align-items: end; gap: 20px; margin-bottom: 28px; }
+		h2 { margin: 7px 0 0; font-family: Georgia, "Times New Roman", serif; font-size: clamp(30px, 4vw, 41px); font-weight: 500; letter-spacing: -.9px; line-height: 1.15; }
+		.section-subtitle { margin: 9px 0 0; color: var(--muted); }
+		.listings { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+		.listing { overflow: hidden; border: 1px solid var(--line); border-radius: var(--radius); background: white; transition: transform .2s, box-shadow .2s; }
+		.listing:hover { transform: translateY(-4px); box-shadow: 0 15px 35px #26392d13; }
+		.listing-image { position: relative; height: 220px; background: #e8ebe5; }
+		.listing-image img { width: 100%; height: 100%; object-fit: cover; }
+		.tag { position: absolute; top: 13px; left: 13px; padding: 6px 10px; border-radius: 5px; background: white; font-size: 11px; font-weight: 750; }
+		.listing-body { padding: 18px; }
+		.price-row { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+		.price { font-size: 21px; font-weight: 750; letter-spacing: -.4px; }
+		.type { color: var(--muted); font-size: 12px; }
+		.listing h3 { margin: 6px 0 3px; font-size: 16px; }
+		.address { margin: 0; color: var(--muted); font-size: 13px; }
+		.features { display: flex; gap: 17px; margin-top: 16px; padding-top: 13px; border-top: 1px solid var(--line); color: #556059; font-size: 12px; }
+		.neighborhoods { background: var(--cream); }
+		.places { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+		.place { min-height: 170px; display: flex; flex-direction: column; justify-content: end; padding: 19px; border-radius: 14px; color: white; background-position: center; background-size: cover; box-shadow: inset 0 -90px 70px -55px #000a; }
+		.place strong { font-family: Georgia, "Times New Roman", serif; font-size: 22px; font-weight: 500; }
+		.place span { font-size: 12px; opacity: .9; }
+		.cta { display: flex; align-items: center; justify-content: space-between; gap: 28px; padding: 36px 40px; border-radius: 18px; color: white; background: var(--green); }
+		.cta h2 { margin: 0; font-size: 32px; }
+		.cta p { margin: 8px 0 0; color: #e0e9e2; }
+		.cta .button { flex: 0 0 auto; color: var(--green-dark); background: white; }
+		.footer { padding: 35px 0; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; }
+		.footer-inner { display: flex; justify-content: space-between; align-items: center; gap: 20px; }
+		.footer-links { display: flex; gap: 22px; }
+		@media (max-width: 850px) {
+			.hero-grid { grid-template-columns: 1fr; gap: 30px; }
+			.hero-image { height: 340px; }
+			.listings { grid-template-columns: repeat(2, 1fr); }
+			.places { grid-template-columns: repeat(2, 1fr); }
+			.search-card { grid-template-columns: repeat(2, 1fr); }
+		}
+		@media (max-width: 580px) {
+			.container { width: min(100% - 32px, 1120px); }
+			.topbar { height: 68px; }
+			.nav-links { display: none; }
+			.nav > .button { min-height: 40px; padding-inline: 13px; font-size: 13px; }
+			.hero { padding: 43px 0; }
+			.hero-image { height: 265px; }
+			.search-card { grid-template-columns: 1fr 1fr; gap: 15px 8px; }
+			.search-card .button { grid-column: 1 / -1; }
+			.section { padding: 55px 0; }
+			.section-heading { align-items: start; flex-direction: column; }
+			.listings { grid-template-columns: 1fr; }
+			.listing-image { height: 230px; }
+			.places { gap: 10px; }
+			.place { min-height: 140px; padding: 14px; }
+			.place strong { font-size: 19px; }
+			.cta { align-items: start; flex-direction: column; padding: 28px 24px; }
+			.cta h2 { font-size: 28px; }
+			.footer-inner { align-items: start; flex-direction: column; }
+		}
+	</style>
+</head>
+<body>
+	<header class="topbar">
+		<nav class="nav container" aria-label="Main navigation">
+			<a class="brand" href="#home" aria-label="Haven and Company home"><span class="brand-mark">H</span> Haven &amp; Co.</a>
+			<div class="nav-links">
+				<a href="#homes">Buy</a>
+				<a href="#homes">Rent</a>
+				<a href="#neighborhoods">Neighborhoods</a>
+				<a href="#about">About us</a>
+			</div>
+			<a class="button" href="mailto:hello@havenandco.example">Talk to an agent</a>
+		</nav>
+	</header>
+
+	<main>
+		<section class="hero" id="home">
+			<div class="hero-grid container">
+				<div>
+					<span class="eyebrow">A better way to find home</span>
+					<h1>Make room for what matters.</h1>
+					<p class="hero-copy">Thoughtful homes, local expertise, and a little less stress. Find a place that feels like you.</p>
+					<form class="search-card" action="#homes" method="get">
+						<div class="field">
+							<label for="location">LOCATION</label>
+							<input id="location" name="location" type="search" placeholder="City, neighborhood, ZIP">
+						</div>
+						<div class="field">
+							<label for="intent">I'M LOOKING TO</label>
+							<select id="intent" name="intent"><option>Buy</option><option>Rent</option></select>
+						</div>
+						<div class="field">
+							<label for="budget">MAX PRICE</label>
+							<select id="budget" name="budget"><option>Any price</option><option>$500,000</option><option>$750,000</option><option>$1,000,000+</option></select>
+						</div>
+						<button class="button" type="submit">Search homes</button>
+					</form>
+				</div>
+				<div class="hero-image">
+					<img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&amp;fit=crop&amp;w=1200&amp;q=85" alt="Warm, sunlit living room in a modern home">
+					<div class="image-note"><strong>Find your next chapter</strong>Local homes, handpicked for you</div>
+				</div>
+			</div>
+		</section>
+
+		<section class="section" id="homes">
+			<div class="container">
+				<div class="section-heading">
+					<div><span class="eyebrow">A few good places</span><h2>Homes worth coming home to</h2><p class="section-subtitle">A fresh selection from the neighborhoods we know best.</p></div>
+					<a class="button button-outline" href="mailto:hello@havenandco.example">View all homes&nbsp; →</a>
+				</div>
+				<div class="listings">
+					<article class="listing">
+						<div class="listing-image"><img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&amp;fit=crop&amp;w=900&amp;q=80" alt="Contemporary white house surrounded by trees"><span class="tag">FOR SALE</span></div>
+						<div class="listing-body"><div class="price-row"><span class="price">$685,000</span><span class="type">Single family</span></div><h3>Light-filled hillside retreat</h3><p class="address">18 Willow Lane · North Hills</p><div class="features"><span>🛏 3 beds</span><span>🛁 2 baths</span><span>⌂ 1,840 sqft</span></div></div>
+					</article>
+					<article class="listing">
+						<div class="listing-image"><img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&amp;fit=crop&amp;w=900&amp;q=80" alt="Bright modern home with a landscaped garden"><span class="tag">FOR SALE</span></div>
+						<div class="listing-body"><div class="price-row"><span class="price">$925,000</span><span class="type">Single family</span></div><h3>Modern living, tucked away</h3><p class="address">204 Cedar Street · Greenpoint</p><div class="features"><span>🛏 4 beds</span><span>🛁 3 baths</span><span>⌂ 2,260 sqft</span></div></div>
+					</article>
+					<article class="listing">
+						<div class="listing-image"><img src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&amp;fit=crop&amp;w=900&amp;q=80" alt="Elegant apartment interior with large windows"><span class="tag">FOR RENT</span></div>
+						<div class="listing-body"><div class="price-row"><span class="price">$3,200<span style="font-size:13px;font-weight:500"> / mo</span></span><span class="type">Apartment</span></div><h3>Easy city living with a view</h3><p class="address">7 Harbor Avenue · Downtown</p><div class="features"><span>🛏 2 beds</span><span>🛁 2 baths</span><span>⌂ 1,120 sqft</span></div></div>
+					</article>
+				</div>
+			</div>
+		</section>
+
+		<section class="section neighborhoods" id="neighborhoods">
+			<div class="container">
+				<div class="section-heading"><div><span class="eyebrow">Get to know the area</span><h2>Find your kind of neighborhood</h2><p class="section-subtitle">From quiet mornings to lively evenings, there’s a place for every pace.</p></div></div>
+				<div class="places">
+					<a class="place" href="#homes" style="background-image:url('https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&amp;fit=crop&amp;w=600&amp;q=75')"><strong>North Hills</strong><span>Quiet streets · 24 homes</span></a>
+					<a class="place" href="#homes" style="background-image:url('https://images.unsplash.com/photo-1519501025264-65ba15a82390?auto=format&amp;fit=crop&amp;w=600&amp;q=75')"><strong>Downtown</strong><span>City life · 38 homes</span></a>
+					<a class="place" href="#homes" style="background-image:url('https://images.unsplash.com/photo-1511818966892-d7d671e672a2?auto=format&amp;fit=crop&amp;w=600&amp;q=75')"><strong>Greenpoint</strong><span>Local favorites · 17 homes</span></a>
+					<a class="place" href="#homes" style="background-image:url('https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&amp;fit=crop&amp;w=600&amp;q=75')"><strong>Lakewood</strong><span>Room to roam · 12 homes</span></a>
+				</div>
+			</div>
+		</section>
+
+		<section class="section" id="about">
+			<div class="container cta">
+				<div><h2>Good moves start with a conversation.</h2><p>Tell us what you’re looking for. We’ll help you figure out the rest.</p></div>
+				<a class="button" href="mailto:hello@havenandco.example">Meet your agent&nbsp; →</a>
+			</div>
+		</section>
+	</main>
+
+	<footer class="footer">
+		<div class="container footer-inner">
+			<a class="brand" href="#home"><span class="brand-mark">H</span> Haven &amp; Co.</a>
+			<span>© 2025 Haven &amp; Co. Real estate, made personal.</span>
+			<div class="footer-links"><a href="mailto:hello@havenandco.example">Contact</a><a href="#about">Privacy</a><a href="#about">Instagram</a></div>
+		</div>
+	</footer>
+</body>
+</html>
